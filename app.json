@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "PriceWatch",
+    "slug": "pricewatch-mobile",
+    "scheme": "pricewatch",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": { "supportsTablet": true },
+    "android": { "adaptiveIcon": { "backgroundColor": "#F4F6F3" } },
+    "plugins": ["expo-notifications"]
+  }
+}

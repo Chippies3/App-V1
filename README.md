@@ -1,17 +1,11 @@
-# PriceWatch
+# PriceWatch website
 
-Cross-platform iOS and Android starter built with Expo and React Native. The app has a product watchlist, retailer filters, target-price alerts, locally saved items, a small price-history chart, and a demo price-check flow with local notifications.
+This is a standalone desktop-friendly browser version of PriceWatch. It runs without a build step and saves watchlist edits in this browser's local storage.
 
-## Run it
+## Preview on this computer
 
-1. Install Node.js and npm.
-2. From this folder run `npm install`.
-3. Run `npm start`, then open it in Expo Go or an iOS/Android simulator.
+Open `index.html` in a browser, or from the project root run `npx serve website` and visit the local address it prints. The server is not started automatically.
 
-## Current scope
+## Scope
 
-The prices and history shown in the initial watchlist are clearly marked sample data. A demo check changes a sample price and can display a local alert; it does not contact Kroger, Target, or Walmart. New products are saved on the device and begin without a live price.
-
-Live retailer prices require approved product and store feeds, store/ZIP selection, and a backend that stores observations and checks for drops on a schedule. Keep retailer credentials on that backend; never put API secrets in the mobile bundle or source control. Kroger's public developer APIs are the most promising direct starting point. Retailer access and terms should be confirmed before launch. Target and Walmart feeds need separate provider research and access.
-
-The supplied token was not used or saved. If it is a real credential, revoke it and issue a replacement.
+The initial watchlist contains sample prices. “Demo check” changes the sample price locally; there is no live retailer data or scheduled checking. Live pricing needs approved retailer feeds and a secure backend. Do not put API credentials in this website's JavaScript.

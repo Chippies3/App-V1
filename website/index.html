@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f6f3" />
+    <meta name="description" content="Track product prices and set your target price." />
+    <title>PriceWatch — Know when it drops</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="PriceWatch home"><span class="brand-mark">↘</span><span>price<span class="brand-light">watch</span></span></a>
+        <div class="side-label">WORKSPACE</div>
+        <button class="nav-item active" data-view="watchlist"><span class="nav-icon">▤</span> My watchlist <span class="nav-count" id="nav-count">0</span></button>
+        <button class="nav-item" data-view="deals"><span class="nav-icon">⌁</span> Price drops</button>
+        <div class="side-label stores-label">RETAILERS</div>
+        <button class="nav-item store-nav" data-store="Kroger"><span class="store-dot kroger"></span> Kroger <span class="store-total" id="count-Kroger">0</span></button>
+        <button class="nav-item store-nav" data-store="Target"><span class="store-dot target"></span> Target <span class="store-total" id="count-Target">0</span></button>
+        <button class="nav-item store-nav" data-store="Walmart"><span class="store-dot walmart"></span> Walmart <span class="store-total" id="count-Walmart">0</span></button>
+        <div class="sidebar-bottom"><div class="demo-mark"><span>✳</span> Demo workspace</div><div class="profile"><div class="avatar">P</div><div><strong>Personal tracker</strong><small>Free plan</small></div><span class="profile-more">•••</span></div></div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <strong id="crumb">My watchlist</strong></div><div class="top-actions"><span class="demo-chip"><i></i> SAMPLE DATA</span><button class="avatar top-avatar" aria-label="Profile">P</button></div></header>
+        <div class="content">
+          <section class="welcome"><div><div class="eyebrow"><span class="spark">✳</span> YOUR SMART SHOPPING SPACE</div><h1 id="heading">My watchlist<span class="period">.</span></h1><p id="subheading">Keep an eye on the things you want. We’ll help you catch a better price.</p></div><button class="primary-button" id="add-open"><span class="plus">＋</span> Track a product</button></section>
+
+          <section class="stats" aria-label="Watchlist summary">
+            <article class="stat-card"><div class="stat-top"><span>PRODUCTS TRACKED</span><span class="stat-icon green">▤</span></div><div class="stat-value" id="stat-products">0</div><div class="stat-foot">Across your stores</div></article>
+            <article class="stat-card"><div class="stat-top"><span>PRICE DROPS</span><span class="stat-icon mint">↘</span></div><div class="stat-value" id="stat-drops">0</div><div class="stat-foot">At or below your target</div></article>
+            <article class="stat-card savings-card"><div class="stat-top"><span>POTENTIAL SAVINGS</span><span class="stat-icon yellow">$</span></div><div class="stat-value" id="stat-savings">$0.00</div><div class="stat-foot">If you buy at your target</div></article>
+          </section>
+
+          <section class="list-section">
+            <div class="list-heading"><div><h2 id="list-title">Your products</h2><p>Recent prices and your target for each item.</p></div><button class="quiet-button" id="check-all"><span>↻</span> Demo check all</button></div>
+            <div class="toolbar"><div class="filters" id="filters"><button class="filter active" data-filter="All">All products <span id="all-count">0</span></button><button class="filter" data-filter="Kroger">Kroger</button><button class="filter" data-filter="Target">Target</button><button class="filter" data-filter="Walmart">Walmart</button></div><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search products" aria-label="Search products" /></label></div>
+            <div class="product-list" id="product-list"></div>
+            <div class="empty hidden" id="empty"><div class="empty-symbol">⌕</div><h3>No products here yet</h3><p>Add an item and choose the price you want to pay.</p><button class="primary-button" id="empty-add">Track a product <span>→</span></button></div>
+          </section>
+
+          <footer class="page-footer"><span>PRICEWATCH <b>·</b> SHOP WITH CONFIDENCE</span><span>Sample prices are for preview only</span></footer>
+        </div>
+      </main>
+    </div>
+
+    <div class="modal-backdrop hidden" id="modal-backdrop" role="presentation">
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="modal-close" id="modal-close" aria-label="Close">×</button><div class="modal-kicker">BUILD YOUR WATCHLIST</div><h2 id="modal-title">Track a product</h2><p class="modal-intro">Set a target and we’ll flag a drop in this demo.</p>
+        <form id="product-form"><label class="field-label" for="product-name">PRODUCT NAME</label><input id="product-name" class="field" maxlength="80" placeholder="e.g. Olive oil, 1 L" required />
+          <label class="field-label" for="product-store">STORE</label><select id="product-store" class="field"><option>Kroger</option><option>Target</option><option>Walmart</option></select>
+          <label class="field-label" for="product-target">ALERT ME WHEN PRICE FALLS BELOW</label><div class="price-input"><span>$</span><input id="product-target" type="number" min="0.01" step="0.01" placeholder="0.00" required /></div>
+          <div class="modal-actions"><button class="cancel-button" type="button" id="cancel-add">Cancel</button><button class="primary-button" type="submit">Add to watchlist <span>→</span></button></div>
+        </form>
+      </section>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

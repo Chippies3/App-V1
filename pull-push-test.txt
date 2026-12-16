@@ -3,5 +3,5 @@ GitHub pull and push test
 Add a line below, then commit and push it to GitHub.
 Your friend can pull the change, add another line, and push it back.
 
-Your line: Hello Sam
+Your line:
 Friend's line:
